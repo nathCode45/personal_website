@@ -271,7 +271,6 @@
     height: 1px;
     background: #C6CBD1;
   }
-  li b { font-weight: 600; color: var(--ink); }
 
   .blurb {
     margin: 15px 0 0;
@@ -308,6 +307,13 @@
   }
   .media img.zoom { cursor: zoom-in; transition: border-color .15s; }
   .media img.zoom:hover { border-color: #B9C2CC; }
+  .media-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: start;
+  }
+
   .media.wide {
     grid-column: 1 / -1;
     margin-top: 10px;
@@ -344,7 +350,6 @@
     padding-top: 2px;
   }
   .row .v { font-size: 0.96rem; color: var(--ink-2); line-height: 1.6; }
-  .row .v b { font-weight: 600; color: var(--ink); }
 
   /* ---------- footer ---------- */
 
@@ -404,6 +409,7 @@
     header.intro .portrait { grid-column: 1; grid-row: 2; margin: 30px 0 0; max-width: 210px; }
     .entry { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .media { margin-top: 18px; max-width: 460px; }
+    .media-stack { margin-top: 0; max-width: 460px; gap: 0; }
     .media.wide { max-width: none; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .topbar nav { gap: 16px; }
@@ -449,15 +455,14 @@
         Hardware Development Kit for a TI processor. The summer before, I interned at Stanley
         Black &amp; Decker, where I worked on building a white-box testing framework to validate
         BLDC motor-controller firmware. Since January I've also been involved with Duke's
-        Intelligent Interactive IoT Lab, where I've worked with a Linux 5G testbed for XR
-        application networking.
+        Intelligent Interactive IoT (I3T) Lab, where I'm modifying a 5G base station's scheduler
+        to prioritize latency-critical XR traffic.
       </p>
       <p>
         I'm graduating in May 2027 and hoping to explore a new opportunity that will strengthen my
         embedded systems skills. I'd love to join a team working on something cool. Email me at
         <a href="mailto:nathaniel.corey1@outlook.com">nathaniel.corey1@outlook.com</a>.
       </p>
-      <p class="sig">- Nate</p>
     </div>
 
     <nav class="actions">
@@ -483,8 +488,9 @@
         <p class="role">Airborne Software Engineering Intern</p>
         <p class="when">May &#8211; Aug 2026 &nbsp;&#183;&nbsp; South Burlington, VT</p>
         <ul>
-          <li>Designed and built a <b>Hardware Development Kit (HDK)</b> for verification and validation of airborne software on the TI AM263 MCU, used directly by a team of 5+ engineers.</li>
-          <li>Developed and validated drivers for I2C, UART, and SPI communication; debugged an I2C ACK/NACK fault using a logic analyzer and JTAG.</li>
+          <li>Designed and built a Hardware Development Kit (HDK) for verification and validation of airborne software on the TI AM263 MCU, used directly by a team of 5+ engineers.</li>
+          <li>Wired 10+ peripherals to the MCU and set up I2C, UART, and SPI communication to support driver validation; debugged an I2C ACK/NACK fault using a logic analyzer and JTAG.</li>
+          <li>Used I2C-controlled digital potentiometers to simulate thermistor values and read the analog output back through an SPI ADC.</li>
           <li>Built drivers via the MCU+ SDK to interface with FRAM and flash memory ICs; used a flash programming tool to configure compiled binaries and bootloader images.</li>
           <li>Wrote a Python API for an Analog Discovery 3 logic analyzer / waveform generator to capture I2C/UART/SPI protocol data and generate analog waveforms for test.</li>
           <li>Designed a relay circuit for MCU and peripheral power control and built a GUI + API for remote HDK power control; used MATLAB/Simulink to design an RC low-pass filter for PWM-based analog waveform generation.</li>
@@ -506,7 +512,7 @@
         <p class="role">Embedded Software Engineering Intern</p>
         <p class="when">Jun &#8211; Aug 2025 &nbsp;&#183;&nbsp; Towson, MD</p>
         <ul>
-          <li>Built a Python-based <b>white-box testing framework</b> (pytest, pandas) to validate STM32 motor controller firmware against safety and performance requirements.</li>
+          <li>Built a Python-based white-box testing framework (pytest, pandas) to validate STM32 motor controller firmware against safety and performance requirements.</li>
           <li>Developed a Python/pandas module to derive motor speed, rotation direction, and fault conditions &#8212; invalid hall states, dropped and out-of-sequence transitions &#8212; from three-channel hall-effect sensor CSVs.</li>
           <li>Profiled firmware performance using an Ozone debugger, oscilloscopes, and logic analyzer to identify and resolve system bottlenecks.</li>
           <li>Led a cross-functional intern team applying data-driven analysis to improve manufacturing workforce retention strategies.</li>
@@ -529,19 +535,30 @@
           <img class="mark i3t" src="images/i3t-logo.png" alt="Intelligent Interactive Internet of Things Lab">
         </div>
         <div class="org-row" style="margin-top:11px">
-          <h3>Telemetry-Aware 5G Scheduling</h3>
+          <h3>Adaptive 5G Radio Scheduling for Context-Aware Latency Reduction in XR Apps</h3>
         </div>
-        <p class="role">Independent Study &#8212; Interactive &amp; Intelligent IoT Lab, Duke</p>
-        <p class="when">Fall 2026 &#8211; Present</p>
+        <p class="role">Independent Study &#8212; Intelligent Interactive IoT (I3T) Lab, Duke &#8212; mentored by Tianyuan Du</p>
+        <p class="when">Jan 2026 &#8211; Present</p>
         <ul>
-          <li>Characterized latency and synchronization behavior in a 5G-supported multi-user XR rehab system for Parkinson's patients, finding that application-logic offloading increased network throughput by <b>24%</b>.</li>
-          <li>Developing a context-aware 5G RAN scheduler in C++ to prioritize latency-critical XR traffic, with a native telemetry agent embedded in an XR application process and a telemetry collector on the RAN.</li>
+          <li>XR applications are highly sensitive to network delay, requiring end-to-end latency of roughly 10&#8211;17&#8239;ms. 5G networks let operators control radio resources per UE, but by default the MAC scheduler sees only which UEs have data queued and lacks application-specific priority context.</li>
+          <li>Used an OpenAirInterface testbed to investigate context-aware scheduling in a 5G Radio Access Network: under contending network conditions, can XR application latency be meaningfully reduced through changes to the gNB's MAC layer scheduler weight assignment?</li>
+          <li>A daemon runs in parallel with the target application on the headset, turning application events, such as the start or end of an interaction, into a simple priority and signalling it to the RAN.</li>
+          <li>Main finding: raising the application UE's downlink scheduling priority when the app signals an event returned its latency under contention to near its solo level &#8212; 71&#8239;ms to 21&#8239;ms against a contending UDP stream, and 202&#8239;ms to 22&#8239;ms against TCP greedy.</li>
+          <li>The response is asymmetric: latency dropped within about 0.4&#8239;s of the gNB applying HIGH, but took more than 8&#8239;s to climb back after NORMAL, a fast response that suits event-driven scheduling. Replaying WordPlay's event timing kept median latency at 20&#8211;25&#8239;ms throughout the event sequence.</li>
+          <li>Earlier phase (Spring 2026): characterized WordPlay XR traffic between two Meta Quest 3 headsets over Wi-Fi. Found that multiplayer sync was routed through external cloud servers, measured about 75&#8211;81 ms round-trip delay, and saw a 24% throughput increase when game logic moved to a dedicated server.</li>
         </ul>
+        <p class="stack">OpenAirInterface &#183; C / C++ &#183; Linux &#183; iperf3 &#183; Wireshark</p>
       </div>
-      <figure class="media">
-        <img class="zoom" src="images/i3t-poster.jpg" alt="Research poster: Characterizing Network Performance for Multi-User XR Rehab Systems.">
-        <figcaption>Research poster &#8212; click to enlarge</figcaption>
-      </figure>
+      <div class="media-stack">
+        <figure class="media">
+          <img class="zoom" src="images/5g-scheduler-poster.jpg" alt="Conference poster: Adaptive 5G Radio Scheduling To Enable Context-Aware Latency Reduction in XR Apps.">
+          <figcaption>Fall 2026 conference poster &#8212; click to enlarge</figcaption>
+        </figure>
+        <figure class="media">
+          <img class="zoom" src="images/i3t-poster.jpg" alt="Earlier research poster: Characterizing Network Performance for Multi-User XR Rehab Systems.">
+          <figcaption>Spring 2026 research poster &#8212; click to enlarge</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -552,23 +569,30 @@
     <div class="entry">
       <div>
         <div class="org-row">
-          <h3>Rotational Phase Estimator</h3>
-          <span class="tag">In progress</span>
+          <h3>High-Speed Rotational State Estimation with Infrared Sensing</h3>
         </div>
-        <p class="role">Independent Study, Duke ECE</p>
-        <p class="when">Fall 2026 &#8211; Present</p>
+        <p class="role">Independent Study, Duke ECE &#8212; mentored by Professor Tyler Bletsch</p>
+        <p class="when">Fall 2026</p>
         <ul>
-          <li>Building an embedded system that estimates the <b>phase angle and rotational frequency</b> of a body spinning at roughly 1,800 RPM in real time, accurate enough to drive persistence-of-vision LED output from the rotating frame. The application is relevant to combat robotics, where MeltyBrain drivetrains require precise angular sensing.</li>
-          <li>Running on an <b>ESP32-C6</b>. Plan is for beacon-pulse timestamping to route a GPIO edge to timer capture, so edges are latched without CPU involvement, and the phase math will run in software. Timing constraints are important for this project, especially if I later decide to target higher angular resolution updates or to support higher RPM.</li>
-          <li>Hardware configuration is well along: the spindle fixture, power path, and compute are fabricated and assembled, and bring-up is underway.</li>
-          <li>Delivering a functional prototype with supporting analysis at the end of the semester.</li>
+          <li>For translational drift drivetrains in combat robotics, the chassis's high-speed rotation makes it challenging to estimate its phase angle and rotation frequency. These estimates are needed in real time to modulate drivetrain motors and to indicate a forward reference point to the driver.</li>
+          <li>A fixed 880&#8239;nm IR LED shines on a rotor-mounted infrared photodiode wired to an ESP32-C6 ADC pin (160&#8239;MHz RISC-V, FreeRTOS). Continuous-mode ADC DMA delivers 128-sample batches at 5&#8239;kHz to a high-priority reader task.</li>
+          <li>Two estimation approaches are tested in parallel: an edge estimator (800&#8239;Hz Butterworth low-pass and a hysteresis threshold find falling edges, interpolated to sub-sample time) and an FFT estimator (Hann-windowed 1024-sample window updated every batch, peak bin refined by log-parabolic interpolation).</li>
+          <li>A phase-frequency model uses these estimates to schedule LED blinks at a fixed phase angle, producing a persistence-of-vision reference point that makes estimation accuracy visible. Both buffers can be sent to a lab computer over Wi-Fi to analyze a capture.</li>
+          <li>At rotation speeds below 2000&#8239;RPM, phase estimates are generally under 1 degree of error and speed error is consistently far below 3% of the reference RPM. Both approaches demonstrate resilience to gradual deceleration, but the edge estimator struggles upon sudden acceleration.</li>
         </ul>
-        <p class="stack">ESP32-C6 &#183; Embedded C &#183; Hardware timer capture &#183; Real-time timing analysis</p>
+        <p class="stack">ESP32-C6 &#183; FreeRTOS &#183; Embedded C/C++ &#183; Signal processing &#183; Infrared sensing</p>
+        <p class="blurb"><a href="https://github.com/nathCode45/rotational_state_estimator" target="_blank" rel="noopener">Code repository</a> &#183; <a href="https://github.com/nathCode45/rotational_state_estimator-data" target="_blank" rel="noopener">Data repository</a></p>
       </div>
-      <figure class="media">
-        <img class="zoom" src="images/rotational-estimator.jpg" alt="The first fabricated spindle fixture: an elliptical 3D-printed body with recessed bays holding a lithium battery, a power circuit, a sensor board, and an ESP32-C6 on protoboard, with balance weights at each end.">
-        <figcaption>First fabricated spindle fixture &#8212; battery, power circuit, and the ESP32-C6 on protoboard</figcaption>
-      </figure>
+      <div class="media-stack">
+        <figure class="media">
+          <img class="zoom" src="images/rse-frame-labeled.jpg" alt="The rotor hardware, labeled: 3D-printed PLA frame, IR photodiode, photoresistor, ESP32-C6 dev board on protoboard, blue LED for the edge heuristic, white LED for the FFT, 3.3 V buck converter, battery charger, and 3.7 V LiPo battery.">
+          <figcaption>Rotor hardware &#8212; click to enlarge</figcaption>
+        </figure>
+        <figure class="media">
+          <img class="zoom" src="images/rse-poster.jpg" alt="Conference poster: High-Speed Rotational State Estimation with Infrared Sensing.">
+          <figcaption>Conference poster &#8212; click to enlarge</figcaption>
+        </figure>
+      </div>
     </div>
 
     <div class="entry">
@@ -576,7 +600,7 @@
         <div class="org-row"><h3>Quadrotor Trajectory Control</h3></div>
         <p class="when">Sep &#8211; Dec 2025</p>
         <ul>
-          <li>Designed and simulated a 6-DOF quadrotor controller using a <b>nested PID architecture</b> with feedforward acceleration, achieving over 50% reduction in settling time and eliminating overshoot versus baseline PID.</li>
+          <li>Designed and simulated a 6-DOF quadrotor controller using a nested PID architecture with feedforward acceleration, achieving over 50% reduction in settling time and eliminating overshoot versus baseline PID.</li>
           <li>Validated robustness under a 20% mass mismatch, demonstrating integral action for disturbance rejection and steady-state error reduction.</li>
         </ul>
         <p class="stack">MATLAB &#183; Simulink &#183; Control design</p>
@@ -592,7 +616,7 @@
         <div class="org-row"><h3>FPGA-Based Smart Solar Tracker</h3></div>
         <p class="when">May 2026</p>
         <ul>
-          <li>Integrated photoresistor analog-to-digital conversion readings and servo motor control through an <b>FPGA-based processor</b> solution written in Verilog and MIPS assembly.</li>
+          <li>Integrated photoresistor analog-to-digital conversion readings and servo motor control through an FPGA-based processor solution written in Verilog and MIPS assembly.</li>
         </ul>
         <p class="stack">Verilog &#183; MIPS assembly &#183; ADC &#183; Servo control</p>
       </div>
@@ -602,20 +626,16 @@
       </figure>
     </div>
 
-    <div class="entry">
+    <div class="entry solo">
       <div>
         <div class="org-row"><h3>Leyman Prosthetic Arm</h3></div>
-        <p class="role">Duke eNable</p>
+        <p class="role">Embedded Electronics &amp; Controls Subteam Lead, Duke eNable</p>
         <p class="when">Sep 2024 &#8211; Present</p>
         <ul>
-          <li>Designed an <b>EMG signal acquisition circuit</b> using a differential amplifier and developed Arduino C programs for motor control and signal processing on a client-facing prosthetic arm.</li>
+          <li>Designed an EMG signal acquisition circuit using a differential amplifier and developed Arduino C programs for motor control and signal processing on a client-facing prosthetic arm.</li>
         </ul>
         <p class="stack">Embedded C &#183; Analog front-end &#183; Motor control</p>
       </div>
-      <figure class="media">
-        <img class="zoom" src="images/prosthetic-arm.jpg" alt="The prosthetic arm prototype: an Arduino and driver electronics in a 3D-printed orange housing above a geared motor, wired to the forearm assembly.">
-        <figcaption>Prototype electronics and drive</figcaption>
-      </figure>
     </div>
 
     <div class="entry">
@@ -644,7 +664,7 @@
         <div class="org-row"><h3>CardFlow &#8212; Smart Flashcards</h3></div>
         <p class="when">iOS &nbsp;&#183;&nbsp; 3,900+ downloads</p>
         <p class="blurb">
-          Independently built and published to the App Store. Image capture and masking tools turn
+          Independently built and published to the App Store while in high school. Image capture and masking tools turn
           handwritten notes into cards, and an adaptive scheduling algorithm tunes review intervals
           from user feedback.
           <br>
@@ -664,8 +684,9 @@
         <div class="org-row"><h3>Piction &#8212; Group Pictionary</h3></div>
         <p class="when">Android &nbsp;&#183;&nbsp; 40,000+ downloads</p>
         <p class="blurb">
-          Built and published solo to the Google Play Store while in high school. Turns a room full
-          of phones into a shared Pictionary game.
+          Built and published solo to the Google Play Store while in high school. One phone runs the whole
+          game for the group. It generates words from 7 categories and 3 difficulty levels, with
+          customizable rules, so all players need is pen and paper.
           <br>
           <a href="https://play.google.com/store/apps/details?id=app.ncore.piction&amp;hl=en_US&amp;gl=US" target="_blank" rel="noopener">Play&nbsp;Store</a>
           &nbsp;&#183;&nbsp;
@@ -698,7 +719,7 @@
       </div>
       <div class="row">
         <span class="k">Education</span>
-        <span class="v"><b>Duke University</b> &#8212; BSE Electrical &amp; Computer Engineering, BS Computer Science. Graduating May 2027. GPA 3.63.</span>
+        <span class="v">Duke University &#8212; BSE Electrical &amp; Computer Engineering, BS Computer Science. Graduating May 2027. GPA 3.63.</span>
       </div>
       <div class="row">
         <span class="k">Coursework</span>
@@ -708,7 +729,7 @@
   </section>
 
   <footer>
-    <p class="lede">Looking for full-time embedded systems work starting in 2027.</p>
+    <p class="lede">Open to full-time engineering roles starting in 2027.</p>
     <div class="links">
       <a href="mailto:nathaniel.corey1@outlook.com">nathaniel.corey1@outlook.com</a>
       <a href="https://www.linkedin.com/in/nathaniel-c-00b128255/" target="_blank" rel="noopener">linkedin.com/in/nathaniel-c</a>
