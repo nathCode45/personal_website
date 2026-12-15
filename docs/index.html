@@ -314,6 +314,38 @@
     align-self: start;
   }
 
+  .video {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    max-width: 580px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .video .frame {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--tint);
+  }
+  .video iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video figcaption {
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .video figcaption a { color: var(--accent); text-decoration: none; border-bottom: 1px solid #C3CEDA; }
+  .video figcaption a:hover { border-bottom-color: var(--accent); }
+
   .media.wide {
     grid-column: 1 / -1;
     margin-top: 10px;
@@ -454,9 +486,12 @@
         Airborne Software team at BETA Technologies, an electric aerospace company, building a
         Hardware Development Kit for a TI processor. The summer before, I interned at Stanley
         Black &amp; Decker, where I worked on building a white-box testing framework to validate
-        BLDC motor-controller firmware. Since January I've also been involved with Duke's
-        Intelligent Interactive IoT (I3T) Lab, where I'm modifying a 5G base station's scheduler
-        to prioritize latency-critical XR traffic.
+        BLDC motor-controller firmware. Since January I've done projects in Duke's Intelligent
+        Interactive IoT (I3T) Lab, where I changed how a 5G base station hands out bandwidth so a
+        VR app stays responsive when the network is crowded. Alongside that I built a device that
+        tracks which way a rotor is facing while it spins thousands of times a minute, and worked
+        with three classmates on a pair of drones that search a field for simulated mines on
+        their own.
       </p>
       <p>
         I'm graduating in May 2027 and hoping to explore a new opportunity that will strengthen my
@@ -593,6 +628,37 @@
           <figcaption>Conference poster &#8212; click to enlarge</figcaption>
         </figure>
       </div>
+    </div>
+
+    <div class="entry">
+      <div>
+        <div class="org-row"><h3>Kestrel: Autonomous Drone System</h3></div>
+        <p class="when">Fall 2026</p>
+        <p class="blurb">
+          Kestrel was a senior design project I did for ECE 459 with 3 other classmates at Duke. We
+          built two autonomous drones as a starting point for IARC Mission 10, a competition where a
+          drone swarm has to find mines in a field and map a safe way across. We flew a Holybro X500
+          and a lighter custom build of our own. Each one paired a Pixhawk 6X running PX4 with a
+          Raspberry Pi running our ROS 2 code. One drone flies a lawnmower pattern over a
+          20 &#215; 20 ft field and spots AprilTag &#8220;mines&#8221; with a downward camera. In our
+          final demo it found all 10. The other task has both drones circling at 10 ft and yielding
+          to each other where their paths cross. Lots of my effort went into the custom build's
+          hardware (power, wiring, and tracking down why its motors stalled mid-flight). Our work
+          doesn't end with the class. A bigger Duke team is picking it up to compete in Huntsville
+          next August.
+        </p>
+        <p class="stack">PX4 &#183; Pixhawk 6X &#183; ROS 2 &#183; Raspberry Pi &#183; Python &#183; AprilTag detection</p>
+      </div>
+      <figure class="media">
+        <img class="zoom" src="images/kestrel-drones.jpg" alt="The two Kestrel airframes side by side: on the left the lighter custom build with a 3D-printed orange frame and blue battery housing, on the right the Holybro X500 kit build on carbon tubes.">
+        <figcaption>Both airframes &#8212; the custom build and the X500 kit</figcaption>
+      </figure>
+      <figure class="video">
+        <div class="frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/aX7RjrqdIIs" title="Kestrel autonomous drone demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <figcaption>Demo flight &#8212; <a href="https://www.youtube.com/watch?v=aX7RjrqdIIs" target="_blank" rel="noopener">watch on YouTube</a></figcaption>
+      </figure>
     </div>
 
     <div class="entry">
